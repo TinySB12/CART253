@@ -51,6 +51,7 @@ let money = 500;
 
 // My farm and its plots + their properties
 let farm = {
+
     plot1: {
         x: 250,
         y: 50,
@@ -146,15 +147,15 @@ function setup() {
 function draw() {
 
     drawFarm();
-    drawMoney();
+    
 
+    // Farmer can only move if no menu is open :)
     if (menuOpen === false) {
         moveFarmer();
     }
 
     farmer.nearestObject = null;
     
-
     checkPlot(farm.plot1);
     checkPlot(farm.plot2);
     checkPlot(farm.plot3);
@@ -163,6 +164,7 @@ function draw() {
     drawFarmer();
 
     drawInventory();
+    drawMoney();
 
     drawInteractionMenu();
     
@@ -292,6 +294,7 @@ function drawInventory(){
         // Draw inventory items
         if (i < inventory.length) {
 
+            // add comment later dont forget or YOU"LL LOSE A GRADE
             let item = inventory[i];
 
             // The seed bags
@@ -429,6 +432,7 @@ function plantSeed(plot){
     // Checks if plot is unlocked and empty
     if(plot.status.includes("unlocked") && plot.status.includes("empty")){
 
+        // I had to look this up too after dicovering array.find, would like to learn more. 
         let seed = inventory.find(item => item.type === "seed");
 
         if(seed === undefined){
