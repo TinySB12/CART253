@@ -126,21 +126,21 @@ let crop = {
         type: "tomato",
         status: ["thirsty","unFerted"],
         value: 30,
-        growSpd: 60
+        growSpd: 500
     },
 
     carrot: {
         type: "carrot",
         status: ["thirsty","unFerted"],
         value: 25,
-        growSpd: 30
+        growSpd: 630
     },
 
     lettuce: {
         type: "lettuce",
         status: ["thirsty","unFerted"],
         value: 50,
-        growSpd: 120
+        growSpd: 920
     }
 } 
 
@@ -315,13 +315,32 @@ function drawPlot(plot) {
             strokeWeight(5);
             noFill();
 
-            // Draw vines (even more for loops!)
-            for (let i = 0; i < 4; i++) {
+            let vineX = 20;
+            let vineY = 23;
 
-                // TBA
+            for (let i = 0; i < 12; i++) {
+
+                
+
+                rect(
+                    plot.x + vineX,
+                    plot.y + vineY,
+                    2,
+                    7
+                );
+
+                vineX += 35;
+
+                // Move to the next row
+                if (i === 3 || i === 7 || i === 11) {
+
+                    vineX = 22;
+                    vineY += 43;
+
+                }
+
 
             }
-
         }
 
         // Final Stage: Fully Grown
@@ -359,7 +378,7 @@ function drawPlot(plot) {
                 // Move to the next row
                 if (i === 3 || i === 7 || i === 11) {
 
-                    cropX = 20;
+                    cropX = 18;
                     cropY += 43;
 
                 }
