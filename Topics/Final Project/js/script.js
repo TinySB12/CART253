@@ -520,6 +520,55 @@ function plantSeed(plot){
     }
 }
 
+
+// Function to harvest crops
+function harvestCrop(plot) {
+
+    // check if plot has been planted already
+    if (plot.status.includes("planted")) {
+
+        // make growTime equal to the specific crop's growspeed
+        let growTime = crop[plot.crop].growSpd;
+
+        // check if it has fully grown and is ready for harvest
+        if (plot.growth >= growTime) {
+
+            // Check if the crop already exists in inventory
+            let harvestedCrop = inventory.find(item =>
+                item.type === "crop" && item.crop === plot.crop
+            );
+
+            // Add a new item if it doesn't exist!
+            if (harvestedCrop === undefined) {
+
+                inventory.push({
+                    type: "crop",
+                    crop: plot.crop,
+                    quantity: 1
+                });
+
+            }
+
+            // or else stack it
+            else {
+
+                harvestedCrop.quantity += 1;
+
+            }
+
+            console.log("Crop harvested!");
+
+            // Reset plot back to empty
+            plot.status[1] = "empty";
+            plot.crop = null;
+            plot.growth = 0;
+
+        }
+
+    }
+
+}
+
 // Function to display your money
 function drawMoney() {
 
@@ -668,9 +717,16 @@ function drawInteractionMenu(){
 
         else if (farmer.nearestObject.status.includes("empty")) {
 
+            push();
+
             text("Empty plot", 120, 85);
 
             text("Press F to plant seeds", 120, 105);
+            
+            textSize(11);
+            text("1 for tomato, 2 for carrot, 3 for lettuce", 120, 125);
+
+            pop();
 
         }
 
@@ -770,8 +826,6 @@ function keyPressed() {
     // Seed select controls
     if (key === "1") {
       seedSelect("tomato");
-
-      console.log("Selected")
     }
 
     if (key === "2") {
@@ -794,6 +848,19 @@ function keyPressed() {
         }
 
     }
+
+    // Control for harvesting crops
+    if (key === "h" && menuOpen === true) {
+
+      if (farmer.nearestObject === null) {
+         console.log("Nothing to harvest!");
+        }
+
+      else {
+         harvestCrop(farmer.nearestObject);
+        }
+
+}
 
     // control for planting seed
     if (key === "f" && menuOpen === true) {
