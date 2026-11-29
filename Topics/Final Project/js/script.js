@@ -2,7 +2,7 @@
  * Final Project
  * 
  * Farmer's Grind
- * Saba
+ * Saba B.
  * 
  * 
  * The game follows a farmer who has to farm, collect its crops, sell them at the market and make money—
@@ -13,13 +13,16 @@
  * - Farm where you plant seeds and harvest them
  * 
  * The stakes of the game is the slowly rising rent as time goes. (Not prioritized.)
- * This could also be a debt instead of rent that the farmer needs to pay to win.
  * 
  * Main systems I want to include:
  * - An inventory system (using an array to do this)
  * - Different crops. (Will simplify by giving different crops a different type, so that the same function can grow each one of them differently.)
- * - A pause option.
- * - TBA
+ * - A pause option. (Not prioritized.)
+ * 
+ * FUTURE EDIT: Due to time restrictions and my own limitations with other projects, after discussing this with my prof,
+ * the market and the home location will not be implemented unless I find the time for them.
+ * This project is functional as a farming game where you plant and harvest, however there is unfortunately no cycle nor
+ * method to gain new seeds to plant. Hopefully I can change this before submission :(
  * 
  */
 
@@ -105,6 +108,7 @@ let farm = {
 }
 
 // My market
+// NOTE: Due to time restrictions, this part of the code has not been used.
 let market = {
     x: null,
     y: null,
@@ -113,6 +117,7 @@ let market = {
 }
 
 // My home
+// NOTE: Due to time restrictions, this part of the code has not been used.
 let home = {
     x: null,
     y: null,
@@ -223,6 +228,7 @@ function drawFarm(){
     rect(400, 50, 50, 350);
     pop();
 
+    // draw the individual plots
     drawPlot(farm.plot1);
     drawPlot(farm.plot2);
     drawPlot(farm.plot3);
@@ -343,10 +349,10 @@ function drawPlot(plot) {
             }
         }
 
-        // Final Stage: Fully Grown
+        // Final Stage: Fully Grown!
         else {
 
-            // Set the crop color
+            // Set the crop color based on which crop it is
             if (plot.crop === "tomato") {
                 fill(200, 50, 50);
             }
@@ -397,6 +403,7 @@ function drawPlot(plot) {
 
 }
 
+// Function to grow my crops
 function growCrop() {
 
     // For loop to check every plot
@@ -544,7 +551,7 @@ function harvestCrop(plot) {
                 inventory.push({
                     type: "crop",
                     crop: plot.crop,
-                    quantity: 1
+                    quantity: 12
                 });
 
             }
@@ -552,7 +559,7 @@ function harvestCrop(plot) {
             // or else stack it
             else {
 
-                harvestedCrop.quantity += 1;
+                harvestedCrop.quantity += 12;
 
             }
 
@@ -613,15 +620,9 @@ function drawInventory(){
         // Draw inventory items
         if (i < inventory.length) {
 
-            // add comment later dont forget or YOU"LL LOSE A GRADE
             let item = inventory[i];
 
-            // The seed bags
-            fill(170, 120, 70);
-            noStroke();
-            rect(slotX, slotY, 25, 25, 4);
-
-            // Different seed types (changes color of the placeholder ellipse on the center)
+            // Different colors for each crop
             if (item.crop === "tomato") {
                 fill(200, 50, 50);
             }
@@ -634,7 +635,37 @@ function drawInventory(){
                 fill(70, 180, 70);
             }
 
-            ellipse(slotX, slotY, 12, 12);
+            noStroke();
+
+            // Draw harvested crops!
+            if (item.type === "crop") {
+
+                ellipse(slotX, slotY, 25, 25);
+
+            }
+
+            // Draw seeds as bags
+            else if (item.type === "seed") {
+
+                fill(170, 120, 70);
+                rect(slotX, slotY, 25, 25, 4);
+
+                // Colored center of the seed bag
+                if (item.crop === "tomato") {
+                    fill(200, 50, 50);
+                }
+
+                else if (item.crop === "carrot") {
+                    fill(255, 140, 0);
+                }
+
+                else if (item.crop === "lettuce") {
+                    fill(70, 180, 70);
+                }
+
+                ellipse(slotX, slotY, 12, 12);
+
+            }
 
             // Quantity
             push();
@@ -695,12 +726,14 @@ function drawInteractionMenu(){
 
         fill(255);
         stroke(0);
-        rect(20, 20, 200, 140);
+        rect(20, 20, 200, 160);
+
         noStroke();
         fill(0);
         textSize(18);
         textAlign(CENTER);
         text("INTERACT", 120, 50);
+
         textSize(14);
 
         if (farmer.nearestObject.status.includes("locked")) {
@@ -708,7 +741,7 @@ function drawInteractionMenu(){
             text("Purchase plot", 120, 85);
 
             text(
-                "$" + farmer.nearestObject.price + " " + "Press P to purchase!",
+                "$" + farmer.nearestObject.price + " Press P to purchase!",
                 120,
                 110
             );
@@ -717,33 +750,43 @@ function drawInteractionMenu(){
 
         else if (farmer.nearestObject.status.includes("empty")) {
 
-            push();
-
             text("Empty plot", 120, 85);
-
             text("Press F to plant seeds", 120, 105);
-            
+
             textSize(11);
             text("1 for tomato, 2 for carrot, 3 for lettuce", 120, 125);
 
-            pop();
+        }
+
+        else if (farmer.nearestObject.status.includes("planted")) {
+
+            let growTime = crop[farmer.nearestObject.crop].growSpd;
+
+            text("Planted plot", 120, 75);
+            text(farmer.nearestObject.crop + " planted!", 120, 95);
+
+            if (farmer.nearestObject.growth >= growTime) {
+
+                text("Crop ready to harvest!", 120, 120);
+                text("Press H to harvest", 120, 140);
+
+            }
+
+            else {
+
+                text("Crop growing...", 120, 120);
+
+            }
 
         }
 
-        else if(farmer.nearestObject.status.includes("planted")) {
-
-            text("Planted plot", 120, 85);
-
-        }
-
-        text("Press E to close", 120, 145);
+        text("Press E to close", 120, 170);
 
         pop();
 
     }
 
 }
-
 
 // Function for purchasing objects
 function purchase(object){
@@ -825,18 +868,18 @@ function keyPressed() {
 
     // Seed select controls
     if (key === "1") {
-      seedSelect("tomato");
+       seedSelect("tomato");
     }
 
     if (key === "2") {
-      seedSelect("carrot");
+       seedSelect("carrot");
     }
 
     if (key === "3") {
-      seedSelect("lettuce");
+       seedSelect("lettuce");
     }
 
-    // control for purchasing objects (will adjust later for the market too)
+    // Control for purchasing objects (will adjust later for the market too)
     if (key === "p" && menuOpen === true) {
 
         if (farmer.nearestObject === null) {
@@ -853,16 +896,16 @@ function keyPressed() {
     if (key === "h" && menuOpen === true) {
 
       if (farmer.nearestObject === null) {
-         console.log("Nothing to harvest!");
+           console.log("Nothing to harvest!");
         }
 
       else {
-         harvestCrop(farmer.nearestObject);
+           harvestCrop(farmer.nearestObject);
         }
 
 }
 
-    // control for planting seed
+    // Control for planting seed
     if (key === "f" && menuOpen === true) {
 
     if (farmer.nearestObject === null) {
