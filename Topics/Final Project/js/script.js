@@ -229,17 +229,21 @@ function drawFarm(){
 
 }
 
+
 // Function to draw the different plots!
 function drawPlot(plot) {
 
     push();
     noStroke();
 
+    // Locked Plot
     if (plot.status.includes("locked")) {
 
+        // The soil
         fill(65, 45, 35);
         rect(plot.x, plot.y, plot.w, plot.h);
 
+        // $ sign for purchase
         fill(255);
         textSize(50);
         textAlign(CENTER, CENTER);
@@ -247,18 +251,129 @@ function drawPlot(plot) {
 
     }
 
-    else {
+    // Empty Plot
+    else if (plot.status.includes("empty")) {
 
+        // The soil
         fill(112, 77, 58);
         rect(plot.x, plot.y, plot.w, plot.h);
 
     }
 
+    // Planted Plot
+    else if (plot.status.includes("planted")) {
+
+        // The soil
+        fill(112, 77, 58);
+        rect(plot.x, plot.y, plot.w, plot.h);
+
+        // crop's grow time (for specific crop)
+        let growTime = crop[plot.crop].growSpd;
+
+        // Calculates growth percentage
+        let growPercentage = plot.growth / growTime;
+
+        // First Stage: seeds
+        if (growPercentage < 0.5) {
+
+            fill(210, 190, 145);
+            noStroke();
+
+            let speckleX = 20;
+            let speckleY = 20;
+
+            // Loop to draw little pale speckles on the plot soil. Might adjust. (SO many for loops)
+            for (let i = 0; i < 14; i++) {
+
+                rect(
+                    plot.x + speckleX,
+                    plot.y + speckleY,
+                    4,
+                    4
+                );
+
+                speckleX += 35;
+
+                // Move to the next row
+                if (i === 3 || i === 7 || i === 10) {
+
+                    speckleX = 20;
+                    speckleY += 40;
+
+                }
+
+            }
+
+        }
+
+        // Second Stage: Vines
+        else if (growPercentage < 1) {
+
+            stroke(50, 150, 50);
+            strokeWeight(5);
+            noFill();
+
+            // Draw vines (even more for loops!)
+            for (let i = 0; i < 4; i++) {
+
+                let vineX = plot.x + 30 + i * 30;
+
+                line(
+                    vineX,
+                    plot.y + 120,
+                    vineX + 10,
+                    plot.y + 30
+                );
+
+                line(
+                    vineX + 10,
+                    plot.y + 30,
+                    vineX + 25,
+                    plot.y + 50
+                );
+
+            }
+
+        }
+
+        // Final Stage: Fully Grown
+        else {
+
+            // Set the crop color
+            if (plot.crop === "tomato") {
+                fill(200, 50, 50);
+            }
+
+            else if (plot.crop === "carrot") {
+                fill(255, 140, 0);
+            }
+
+            else if (plot.crop === "lettuce") {
+                fill(70, 180, 70);
+            }
+
+            noStroke();
+
+            // Draw the fully grown crops
+            rect(plot.x + 25, plot.y + 25, 35, 35);
+            rect(plot.x + 75, plot.y + 25, 35, 35);
+            rect(plot.x + 45, plot.y + 70, 35, 35);
+            rect(plot.x + 95, plot.y + 75, 35, 35);
+            rect(plot.x + 20, plot.y + 110, 35, 35);
+
+
+        }
+
+    }
+
     pop();
+
 }
+
 
 // Function to display your money
 function drawMoney(){
+
     push();
 
     // Black box
