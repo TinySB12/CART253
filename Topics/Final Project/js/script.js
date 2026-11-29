@@ -46,8 +46,8 @@ let farmer = {
     nearestObject: null
 };
 
-// The money you start with (You start with $500)
-let money = 500;
+// The money you start with
+let money = 800;
 
 let selectedSeed = "tomato";
 
@@ -318,10 +318,10 @@ function drawPlot(plot) {
             let vineX = 20;
             let vineY = 23;
 
+            // Loop to draw the vines
             for (let i = 0; i < 12; i++) {
 
-                
-
+            
                 rect(
                     plot.x + vineX,
                     plot.y + vineY,
@@ -364,6 +364,7 @@ function drawPlot(plot) {
             let cropX = 18;
             let cropY = 23;
 
+            // Loop to draw the fully grown crops
             for (let i = 0; i < 12; i++) {
 
                 rect(
@@ -386,13 +387,6 @@ function drawPlot(plot) {
 
 
             }
-
-            // Draw the fully grown crops
-            // rect(plot.x + 25, plot.y + 25, 10, 10);
-            // rect(plot.x + 75, plot.y + 25, 10, 10);
-            // rect(plot.x + 45, plot.y + 50, 10, 10);
-            // rect(plot.x + 95, plot.y + 50, 10, 10);
-            // rect(plot.x + 20, plot.y + 50, 10, 10);
 
 
         }
@@ -434,12 +428,97 @@ function growCrop() {
             if(plot.growth < growTime) {
 
                 plot.growth += 1;
+
             }
         }
     }
 
+    
+
 }
 
+// Function to select which seed to plant
+function seedSelect(cropName) {
+
+
+    let seedFound = false;
+
+    // Check every item in the inventory
+    for (let i = 0; i < inventory.length; i++) {
+
+        // fancy way to not have to write brackets every time
+        let item = inventory[i];
+
+        // check if the item we have is a seed and what we want to select
+        if (item.type === "seed" && item.crop === cropName) {
+
+            seedFound = true;
+
+            // check if you HAVE seeds
+            if (item.quantity > 0) {
+
+                selectedSeed = cropName;
+                console.log("Selected " + cropName + " seeds!");
+
+         
+            }
+        }
+    }
+
+    // in case no seeds are found
+    if (seedFound === false) {
+
+        // these logs are mainly for me to keep track of the code functioning
+        console.log("You don't have " + cropName + " seeds!");
+
+    }
+
+
+}
+
+
+// function to plant seeds
+function plantSeed(plot){
+
+    // Checks if plot is unlocked and empty
+    if(plot.status.includes("unlocked") && plot.status.includes("empty")){
+
+        // .find() is a method to search through the array and find the first object in it that matches the specific condition
+        // you're looking for. "item" is a parameter for each item being checked. => is also known as an arrow function.
+        // What is does is that it takes our specific parameter (item) to the instruction we want to apply to it (check if it's a seed!)
+        let seed = inventory.find(item => item.type === "seed" && item.crop === selectedSeed);
+
+        if(seed === undefined){
+
+            console.log("No " + selectedSeed + " seeds to plant!");
+            
+        } else {
+
+            // plants the seed
+            plot.crop = seed.crop;
+
+            // Resets growth
+            plot.growth = 0;
+
+            // Changes plot status from empty to planted.
+            plot.status[1] = "planted";
+
+            // Removes one seed from seed quantity
+            seed.quantity -= 1;
+
+            // checks the index number of the seed to splice by 1.
+            if(seed.quantity <= 0){
+
+                inventory.splice(inventory.indexOf(seed), 1);
+
+            }
+
+            console.log("Seed planted!");
+
+        }
+
+    }
+}
 
 // Function to display your money
 function drawMoney() {
@@ -558,14 +637,6 @@ function moveFarmer(){
     }
 }
 
-// // WIP of a function to water the plants later
-// function waterPlant(plant){
-
-//     if (plant.status.includes("thirsty")) {
-//         console.log("DRINK OITER");
-//     }
-// }
-
 // Draws different interaction menus
 function drawInteractionMenu(){
 
@@ -617,40 +688,6 @@ function drawInteractionMenu(){
 
 }
 
-// function to plant seeds (WIP)
-function plantSeed(plot){
-
-    // Checks if plot is unlocked and empty
-    if(plot.status.includes("unlocked") && plot.status.includes("empty")){
-
-        // I had to look this up too after dicovering array.find, would like to learn more. 
-        let seed = inventory.find(item => item.type === "seed");
-
-        if(seed === undefined){
-            console.log("No seeds to plant!");
-        }
-
-        // plants the seed
-        plot.crop = seed.crop;
-
-        // Changes plot status from empty to planted.
-        plot.status[1] = "planted";
-
-        // Removes one seed from seed quantity
-        seed.quantity -= 1;
-
-        // I confess I had to look up how to code this bit. 
-        if(seed.quantity <= 0){
-
-          inventory.splice(inventory.indexOf(seed), 1);
-
-        }
-        
-        console.log("Seed planted!");
-
-
-    }
-}
 
 // Function for purchasing objects
 function purchase(object){
@@ -728,6 +765,21 @@ function keyPressed() {
             menuOpen = false;
         }
 
+    }
+
+    // Seed select controls
+    if (key === "1") {
+      seedSelect("tomato");
+
+      console.log("Selected")
+    }
+
+    if (key === "2") {
+      seedSelect("carrot");
+    }
+
+    if (key === "3") {
+      seedSelect("lettuce");
     }
 
     // control for purchasing objects (will adjust later for the market too)
