@@ -280,10 +280,10 @@ function drawPlot(plot) {
             noStroke();
 
             let speckleX = 20;
-            let speckleY = 20;
+            let speckleY = 23;
 
             // Loop to draw little pale speckles on the plot soil. Might adjust. (SO many for loops)
-            for (let i = 0; i < 14; i++) {
+            for (let i = 0; i < 12; i++) {
 
                 rect(
                     plot.x + speckleX,
@@ -295,10 +295,10 @@ function drawPlot(plot) {
                 speckleX += 35;
 
                 // Move to the next row
-                if (i === 3 || i === 7 || i === 10) {
+                if (i === 3 || i === 7 || i === 11) {
 
                     speckleX = 20;
-                    speckleY += 40;
+                    speckleY += 43;
 
                 }
 
