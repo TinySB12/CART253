@@ -318,21 +318,7 @@ function drawPlot(plot) {
             // Draw vines (even more for loops!)
             for (let i = 0; i < 4; i++) {
 
-                let vineX = plot.x + 30 + i * 30;
-
-                line(
-                    vineX,
-                    plot.y + 120,
-                    vineX + 10,
-                    plot.y + 30
-                );
-
-                line(
-                    vineX + 10,
-                    plot.y + 30,
-                    vineX + 25,
-                    plot.y + 50
-                );
+                // TBA
 
             }
 
@@ -356,12 +342,38 @@ function drawPlot(plot) {
 
             noStroke();
 
+            let cropX = 18;
+            let cropY = 23;
+
+            for (let i = 0; i < 12; i++) {
+
+                rect(
+                    plot.x + cropX,
+                    plot.y + cropY,
+                    10,
+                    10
+                );
+
+                cropX += 35;
+
+                // Move to the next row
+                if (i === 3 || i === 7 || i === 11) {
+
+                    cropX = 20;
+                    cropY += 43;
+
+                }
+
+
+
+            }
+
             // Draw the fully grown crops
-            rect(plot.x + 25, plot.y + 25, 35, 35);
-            rect(plot.x + 75, plot.y + 25, 35, 35);
-            rect(plot.x + 45, plot.y + 70, 35, 35);
-            rect(plot.x + 95, plot.y + 75, 35, 35);
-            rect(plot.x + 20, plot.y + 110, 35, 35);
+            // rect(plot.x + 25, plot.y + 25, 10, 10);
+            // rect(plot.x + 75, plot.y + 25, 10, 10);
+            // rect(plot.x + 45, plot.y + 50, 10, 10);
+            // rect(plot.x + 95, plot.y + 50, 10, 10);
+            // rect(plot.x + 20, plot.y + 50, 10, 10);
 
 
         }
@@ -375,7 +387,26 @@ function drawPlot(plot) {
 function growCrop() {
 
     // For loop to check every plot
-    for (let i = 1; i > 4; i++) {
+    for (let i = 1; i <= 4; i++) {
+
+        let plot;
+
+        // determines which plot is which
+        if (i === 1) {
+            plot = farm.plot1;
+        }
+        else if (i === 2) {
+
+            plot = farm.plot2;
+        }
+        else if (i === 3) {
+
+            plot = farm.plot3;
+        }
+        else if (i === 4) {
+
+            plot = farm.plot4;
+        }
 
         if(plot.status.includes("planted")) {
 
