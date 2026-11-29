@@ -153,6 +153,8 @@ function setup() {
 function draw() {
 
     drawFarm();
+
+    growCrop();
     
 
     // Farmer can only move if no menu is open :)
@@ -370,9 +372,27 @@ function drawPlot(plot) {
 
 }
 
+function growCrop() {
+
+    // For loop to check every plot
+    for (let i = 1; i > 4; i++) {
+
+        if(plot.status.includes("planted")) {
+
+            let growTime = crop[plot.crop].growSpd;
+
+            if(plot.growth < growTime) {
+
+                plot.growth += 1;
+            }
+        }
+    }
+
+}
+
 
 // Function to display your money
-function drawMoney(){
+function drawMoney() {
 
     push();
 
