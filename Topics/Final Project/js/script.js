@@ -49,6 +49,8 @@ let farmer = {
 // The money you start with (You start with $500)
 let money = 500;
 
+let selectedSeed = "tomato";
+
 // My farm and its plots + their properties
 let farm = {
 
@@ -59,7 +61,8 @@ let farm = {
         h: 150,
         type: "plot",
         status: ["unlocked", "empty"],
-        crop: null
+        crop: null,
+        growth: 0
     },
 
     plot2: {
@@ -70,7 +73,8 @@ let farm = {
         type: "plot",
         status: ["locked", "empty"],
         crop: null,
-        price: 150
+        price: 150,
+        growth: 0
     },
 
     plot3: {
@@ -81,7 +85,8 @@ let farm = {
         type: "plot",
         status: ["locked", "empty"],
         crop: null,
-        price: 250
+        price: 250,
+        growth: 0
     },
     
     plot4: {
@@ -92,7 +97,8 @@ let farm = {
         type: "plot",
         status: ["locked", "empty"],
         crop: null,
-        price: 350
+        price: 350,
+        growth: 0
     },
 
     
