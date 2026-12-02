@@ -213,6 +213,19 @@ function drawFarmer(){
     rect(farmer.x, farmer.y, 25);
     pop();
 
+    if (farmer.nearestObject !== null) {
+
+        push();
+        fill(255);
+        noStroke();
+        textSize(14);
+        textAlign(CENTER);
+        text("Press E to interact", farmer.x, farmer.y - 40);
+        pop();
+
+    }
+
+
 }
 
 // The farm map. You start here!
@@ -610,7 +623,20 @@ function drawInventory(){
     for (let i = 0; i < 6; i++) {
 
         fill(80);
+
+        if (i < inventory.length && 
+        inventory[i].type === "seed" && 
+        inventory[i].crop === selectedSeed) {
+
+        stroke(255, 255, 0);
+        strokeWeight(3);
+
+    } else {
+
         stroke(255);
+        strokeWeight(1);
+
+    }
 
         let slotX = width/2 - 160 + i * 65;
         let slotY = height - 50;
