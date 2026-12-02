@@ -16,7 +16,8 @@
  * 
  * Main systems I want to include:
  * - An inventory system (using an array to do this)
- * - Different crops. (Will simplify by giving different crops a different type, so that the same function can grow each one of them differently.)
+ * - Different crops. (Will simplify by giving different crops a different type,
+ * so that the same function can grow each one of them differently.)
  * - A pause option. (Not prioritized.)
  * 
  * FUTURE EDIT: Due to time restrictions and my own limitations with other projects, after discussing this with my prof,
