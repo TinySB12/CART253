@@ -80,7 +80,6 @@ I had the spawn particles be put in setup because I wasn't sure how else to make
 Not much else to say about this last one other than I really like how the final result looks and feels.
 
 ## 23/11/2026
-
 Topic of this entry: Final Project - Week 1
 
 I know this is on a monday, but I was quite occupied last week and had been hoping to have more progress done before I wrote my entry and ended up miscalculating a lot of things. Whoops!
@@ -92,3 +91,27 @@ I am going to be making a simple farmer game. Main goal is to have a farmer who 
 Still, it's nice to know what I'm going to be working towards! Wished I had more to share but I didn't end up working too much on the script other than setting down my data and drawing the farm location without any interactions possible yet. I still need to draw my player as well. 
 
 
+## 25/11/2026
+Topic of this entry: Final Project - Week 2
+
+The most productive week so for my project!
+
+I'm sadly not making it to the workshop class today, but I at least wanna share what I've done so far.
+
+I successfully put my data to use. My draw can now be interacted with. I've implemented a prototype of an interact menu that can be activated with a button press after implementing a system that calculates the distance between the player and the nearest interactive object. This allows the script to let the player target what they want to interact with by moving within a close enough distance! Really happy with that one!
+
+I also updated some visuals for the locked plots. They are now darker and have a dollar sign on them to show their locked status. I also added a visual for the money the player has.
+
+Next goal is going to be figuring out how to make the inventory, and hopefully get started on the market. Progress has been nice but still slower than I would like it. Having two other final projects has also been not easy, but we're still gonna keep trying!
+
+
+## 04/12/2026
+Topic of this entry: Final Project - Week 3
+
+I am officially calling my project here! Now this doesn't mean it is complete, because I ended up not having time to implement all the systems I wanted. I don't have the time or brain power to add in the market or the house to skip days. However, I have managed to make a working inventory! Still not perfect, but at least it functions for what it needs to function for!
+
+I've used multiple for loops for drawing the inventory slots, drawing the visuals for the farm and its different growing stages and drawing the different seed packets. I've also implemented a harvest function that allows the player to harvest the fully grown crops, which then get pushed into the inventory array. I also managed to figure out how to have the same items stack onto each other when obtained! 
+
+It's truly a shame that I lost stamina when it came to figuring out the market system as well as the buying and selling system, but I'm most likely going to bring back what I have learned by working on this project in a future final project! Next time I will most likely be using my own visuals. I'll be drawing my own assets and buying myself a lot more time doing so.
+
+Sorry if this last entry is not nearly as concise as it should be! It can be really hard to keep track of my thoughts and how exactly I stumbled upon every new thing that I learned while coding something this big for the first time.

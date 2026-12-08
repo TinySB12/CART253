@@ -168,6 +168,7 @@ function draw() {
         moveFarmer();
     }
 
+    // Resets the nearest object to null for increased accuracy
     farmer.nearestObject = null;
     
     checkPlot(farm.plot1);
