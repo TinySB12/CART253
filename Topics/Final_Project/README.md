@@ -2,7 +2,7 @@
 
 Saba B.
 
-[View this project online](https://tinysb12.github.io/CART253/Topics/Final%20Project/)
+[View this project online](https://tinysb12.github.io/CART253/Topics/Final_Project/)
 
 ## Description
 
